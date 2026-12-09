@@ -60,6 +60,12 @@ Use `--composite` instead of `--no-composite` for real-transparency tests. The
 two tests that require two Xinerama heads are marked `#[ignore]`; run them
 explicitly in that lab with `cargo test -- --ignored`.
 
+The five exact Imlib2 golden tests in `tint2-render/tests/icons.rs` are
+`#[ignore]` because the resampler bytes vary with the installed Imlib2 build.
+Run them on the reference build (Imlib2 1.12.7 here) with
+`cargo test -p tint2-render --test icons -- --ignored`. The XPM tests accept
+the one-byte rounding difference between 1.12.7 and Ubuntu 24.04.
+
 If a test run fails before stopping the lab, run `scripts/stop-lab.sh
 --display 99` manually. The stop script is safe to run twice and returns 0 for
 an already-stopped lab. `--keep-logs` preserves the lab directory for
