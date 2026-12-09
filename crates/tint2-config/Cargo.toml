@@ -1,0 +1,15 @@
+[package]
+name = "tint2-config"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+tint2-core.workspace = true
+regex.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

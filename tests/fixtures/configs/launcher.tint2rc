@@ -1,0 +1,15 @@
+rounded = 0
+background_color = #000000 100
+
+panel_items = L
+panel_size = 120 48
+panel_position = top center horizontal
+panel_background_id = 1
+
+launcher_padding = 0 0 4
+launcher_icon_size = 40
+launcher_icon_asb = 100 0 0
+launcher_icon_background_id = 0
+launcher_tooltip = 1
+launcher_item_app = tests/fixtures/applications/one.desktop
+launcher_item_app = tests/fixtures/applications/two.desktop

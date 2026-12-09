@@ -1,0 +1,67 @@
+# Background 1: panel
+rounded = 12
+border_width = 1
+background_color = #0b1220 96
+border_color = #334155 100
+
+# Background 2: task
+rounded = 8
+border_width = 0
+background_color = #1e293b 100
+
+# Background 3: active task
+rounded = 8
+border_width = 0
+background_color = #334155 100
+
+panel_items = P:TP:C
+panel_size = 100% 44
+panel_position = bottom center horizontal
+panel_padding = 8 4 8
+panel_background_id = 1
+wm_menu = 1
+font_shadow = 0
+panel_layer = top
+strut_policy = follow_size
+
+button = new
+button_text = Apps
+button_font = Sans Bold 10
+button_font_color = #e2e8f0 100
+button_background_id = 0
+button_padding = 10 0
+
+button = new
+button_text = Files
+button_font = Sans 10
+button_font_color = #cbd5e1 100
+button_background_id = 0
+button_padding = 10 0
+
+separator = new
+separator_style = line
+separator_color = #334155 100
+separator_size = 1
+
+taskbar_mode = single_desktop
+taskbar_padding = 4 4 4
+taskbar_background_id = 0
+task_background_id = 2
+task_active_background_id = 3
+task_font = Sans 10
+task_font_color = #e2e8f0 100
+task_active_font_color = #ffffff 100
+task_padding = 6 3
+task_maximum_size = 180 0
+task_align = left
+taskbar_name = 0
+
+separator = new
+separator_style = empty
+separator_size = 4
+
+time1_format = %H:%M
+time1_font = Sans Bold 11
+clock_font_color = #e2e8f0 100
+clock_padding = 12 0
+clock_background_id = 0

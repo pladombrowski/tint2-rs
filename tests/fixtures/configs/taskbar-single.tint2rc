@@ -1,0 +1,36 @@
+rounded = 0
+background_color = #202634 100
+
+rounded = 4
+border_width = 1
+border_sides = TBLR
+background_color = #303845 100
+border_color = #4a5462 100
+
+panel_items = T
+panel_size = 900 40
+panel_position = top left horizontal
+panel_background_id = 1
+panel_padding = 4 0 4
+
+taskbar_mode = single_desktop
+taskbar_padding = 4 2 4
+taskbar_background_id = 2
+taskbar_active_background_id = 2
+
+taskbar_name = 1
+taskbar_name_padding = 6 0
+taskbar_name_font = Sans Bold 9
+taskbar_name_font_color = #b0b8c4 100
+taskbar_name_active_font_color = #ffffff 100
+taskbar_name_background_id = 0
+
+task_text = 1
+task_icon = 0
+task_centered = 1
+task_padding = 4 0 4
+task_maximum_size = 220 0
+task_align = left
+task_font = Sans 9
+task_font_color = #ffffff 100
+task_background_id = 2

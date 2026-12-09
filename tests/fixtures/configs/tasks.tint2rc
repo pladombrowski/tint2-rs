@@ -1,0 +1,42 @@
+rounded = 0
+background_color = #101010 100
+
+rounded = 4
+border_width = 1
+border_sides = TBLR
+background_color = #222222 100
+border_color = #555555 100
+background_color_hover = #333333 100
+border_color_hover = #777777 100
+background_color_pressed = #111111 100
+border_color_pressed = #777777 100
+
+rounded = 4
+border_width = 2
+border_sides = TBLR
+background_color = #332200 100
+border_color = #ffcc00 100
+
+panel_items = T
+panel_size = 900 42
+panel_position = top center horizontal
+panel_background_id = 1
+
+taskbar_mode = single_desktop
+taskbar_padding = 2 0 4
+taskbar_background_id = 0
+task_text = 1
+task_icon = 1
+task_centered = 1
+task_maximum_size = 300 32
+task_padding = 6 4 6
+task_font = Sans 10
+task_font_color = #ffffff 100
+task_active_font_color = #ffcc00 100
+task_iconified_font_color = #888888 100
+task_icon_asb = 100 0 0
+task_active_icon_asb = 100 0 10
+task_background_id = 1
+task_active_background_id = 2
+task_iconified_background_id = 1
+task_tooltip = 1

@@ -1,0 +1,27 @@
+[package]
+name = "tint2-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[features]
+default = ["imlib2"]
+# Imlib2-backed icon scaling (`imlib_create_cropped_scaled_image`). Disabling
+# it falls back to the `image` crate's Triangle filter.
+imlib2 = []
+
+[dependencies]
+tint2-core.workspace = true
+tint2-config.workspace = true
+cairo-rs.workspace = true
+pangocairo.workspace = true
+pango.workspace = true
+image.workspace = true
+resvg.workspace = true
+tiny-skia.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

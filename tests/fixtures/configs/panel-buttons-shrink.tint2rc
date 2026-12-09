@@ -1,0 +1,38 @@
+rounded = 4
+border_width = 0
+background_color = #202634 100
+border_color = #000000 100
+
+panel_items = P:PFP
+panel_size = 600 40
+panel_position = top center horizontal
+panel_padding = 6 0 4
+panel_background_id = 1
+
+button = new
+button_text = one
+button_font = Sans 10
+button_font_color = #ffffff 100
+button_background_id = 0
+button_padding = 8 0
+
+separator = new
+separator_style = line
+separator_color = #808080 100
+separator_size = 1
+
+button = new
+button_text = two
+button_font = Sans 10
+button_font_color = #ffcc00 100
+button_background_id = 1
+button_padding = 8 0
+
+button = new
+button_text = three
+button_font = Sans 10
+button_font_color = #ffffff 100
+button_background_id = 0
+button_padding = 8 0
+
+panel_shrink = 1

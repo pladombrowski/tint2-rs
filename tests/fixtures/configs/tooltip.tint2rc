@@ -1,0 +1,28 @@
+rounded = 0
+background_color = #202020 100
+border_width = 1
+border_color = #ffffff 100
+
+panel_items = CP
+panel_size = 420 30
+panel_position = bottom center horizontal
+panel_background_id = 1
+
+time1_format = %H:%M
+time1_font = Sans 12
+clock_font_color = #ffffff 100
+clock_padding = 8 0
+clock_tooltip = clock tooltip
+
+button = new
+button_text = BTN
+button_font = Sans 12
+button_font_color = #ffffff 100
+button_tooltip = button tooltip
+
+tooltip_show_timeout = 0.1
+tooltip_hide_timeout = 0.1
+tooltip_background_id = 1
+tooltip_font = Sans 12
+tooltip_font_color = #ffffff 100
+tooltip_padding = 6 4

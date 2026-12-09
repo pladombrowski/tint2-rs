@@ -1,0 +1,56 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/tint2-core",
+  "crates/tint2-config",
+  "crates/tint2-x11",
+  "crates/tint2-render",
+  "crates/tint2-ui",
+  "crates/tint2-app",
+  "crates/tint2-send",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "GPL-2.0-only"
+repository = "https://github.com/pladombrowski/tint2-rs"
+homepage = "https://github.com/pladombrowski/tint2-rs"
+
+[workspace.dependencies]
+tint2-core = { path = "crates/tint2-core" }
+tint2-config = { path = "crates/tint2-config" }
+tint2-x11 = { path = "crates/tint2-x11" }
+tint2-render = { path = "crates/tint2-render" }
+tint2-ui = { path = "crates/tint2-ui" }
+x11rb = { version = "0.14", default-features = false, features = [
+  "xinerama",
+  "randr",
+  "composite",
+  "damage",
+  "shape",
+  "render",
+  "res",
+  "shm",
+  "allow-unsafe-code",
+] }
+cairo-rs = { version = "0.22", default-features = false, features = ["xcb"] }
+pangocairo = "0.22"
+pango = "0.22"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
+resvg = "0.50"
+tiny-skia = "0.12"
+regex = "1"
+chrono = "0.4"
+nix = { version = "0.32", features = ["signal", "process", "fs", "user", "poll"] }
+libc = "0.2"
+shell-words = "1"
+percent-encoding = "2"
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

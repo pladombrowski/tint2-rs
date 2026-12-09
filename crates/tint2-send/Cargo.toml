@@ -1,0 +1,18 @@
+[package]
+name = "tint2-send"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "tint2-send"
+path = "src/main.rs"
+
+[dependencies]
+x11rb.workspace = true
+
+[dev-dependencies]
+tint2-x11.workspace = true

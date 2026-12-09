@@ -1,0 +1,15 @@
+/* XPM */
+static char * const icon_xpm[] = {
+"8 8 3 1",
+". c #202634",
+"x c #ff8800",
+"+ c #4ad6a0",
+".x.x.x.x",
+"x.x.x.x.",
+".x.x.x.x",
+"x.x.x.x.",
+".x.x.x.x",
+"x.x.x.x.",
+".x.x.x.x",
+"x.x.x.x."
+};

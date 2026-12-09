@@ -1,0 +1,21 @@
+[package]
+name = "tint2-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+tint2-core.workspace = true
+tint2-config.workspace = true
+tint2-render.workspace = true
+tint2-x11.workspace = true
+cairo-rs.workspace = true
+pango.workspace = true
+pangocairo.workspace = true
+x11rb.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

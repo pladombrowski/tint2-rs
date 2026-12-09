@@ -1,0 +1,16 @@
+rounded = 0
+background_color = #101010 100
+
+rounded = 0
+background_color = #303030 100
+
+panel_items = S
+panel_size = 100% 34
+panel_position = top center horizontal
+panel_background_id = 1
+
+systray_padding = 4 4 4
+systray_background_id = 2
+systray_icon_size = 24
+systray_sort = left2right
+systray_icon_asb = 100 0 0

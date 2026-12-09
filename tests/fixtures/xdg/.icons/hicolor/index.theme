@@ -1,0 +1,11 @@
+[Icon Theme]
+Name=Hicolor
+Directories=48x48/apps,48x48/mimetypes
+
+[48x48/apps]
+Size=48
+Type=Fixed
+
+[48x48/mimetypes]
+Size=48
+Type=Fixed

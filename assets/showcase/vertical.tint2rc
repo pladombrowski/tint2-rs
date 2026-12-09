@@ -1,0 +1,48 @@
+# Background 1: panel
+rounded = 12
+border_width = 1
+background_color = #0b1220 96
+border_color = #334155 100
+
+# Background 2: task
+rounded = 8
+border_width = 0
+background_color = #1e293b 100
+
+# Background 3: active task
+rounded = 8
+border_width = 0
+background_color = #334155 100
+
+panel_items = T:C
+panel_size = 100% 72
+panel_position = left center vertical
+panel_padding = 4 8 4
+panel_background_id = 1
+wm_menu = 1
+font_shadow = 0
+panel_layer = top
+strut_policy = follow_size
+
+taskbar_mode = single_desktop
+taskbar_padding = 4 4 4
+taskbar_background_id = 0
+task_background_id = 2
+task_active_background_id = 3
+task_font = Sans 8
+task_font_color = #e2e8f0 100
+task_active_font_color = #ffffff 100
+task_padding = 2 2
+task_maximum_size = 0 18
+task_align = center
+taskbar_name = 0
+
+separator = new
+separator_style = empty
+separator_size = 4
+
+time1_format = %H:%M
+time1_font = Sans Bold 9
+clock_font_color = #e2e8f0 100
+clock_padding = 0 8
+clock_background_id = 0

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Fixture One
+Name[pt_BR]=Fixture Um
+GenericName=Test App
+Exec=touch /tmp/one %f
+Icon=fixture-icon
+Terminal=false
+StartupNotify=true

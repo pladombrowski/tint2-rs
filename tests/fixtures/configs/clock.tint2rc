@@ -1,0 +1,14 @@
+rounded = 0
+background_color = #000000 100
+
+panel_items = C
+panel_size = 300 30
+panel_position = top center horizontal
+panel_background_id = 1
+
+time1_format = %H:%M
+time2_format = %Y-%m-%d
+time1_font = Sans 12
+clock_font_color = #ffffff 100
+clock_padding = 8 0
+clock_tooltip = %A %d %B %Y

@@ -1,0 +1,35 @@
+# Rust build output
+/target/
+
+# Reference C tree; kept local for differential testing only
+/tint2/
+
+# Internal plans, live-session records and personal baseline captures
+/docs/baseline/
+/docs/operations/
+/docs/plans/
+/docs/specs/
+
+# Local runtime state and test artifacts
+/picom.pid
+/taskicons.log
+/crates/tint2-app/marker
+
+# Private live-session and diagnostic scripts (not part of the public repo)
+/scripts/capture-baseline.sh
+/scripts/check-monitors.sh
+/scripts/rollback-tint2.sh
+/scripts/switch-to-*.sh
+/scripts/verify-replacement.sh
+/scripts/smoke-*.sh
+/scripts/test-tint2-calendar.sh
+/scripts/tint2-calendar
+
+# Python bytecode from the docs checker and helper scripts
+__pycache__/
+*.pyc
+
+# Editor and OS noise
+.DS_Store
+*.swp
+.openidea/

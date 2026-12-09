@@ -1,0 +1,48 @@
+[package]
+name = "tint2-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[[bin]]
+name = "tint2"
+path = "src/main.rs"
+
+# Deterministic EWMH fixture client for the X11-gated task tests. It lives
+# outside `tests/*.rs` so cargo does not compile it as an integration test.
+[[bin]]
+name = "xclient"
+path = "tests/fixtures/xclient.rs"
+
+# Deterministic system tray dock client for the systray smoke checks.
+[[bin]]
+name = "tray_client"
+path = "../../tests/fixtures/tray_client.rs"
+
+# External XDND source for the Task 30 drop tests and smoke script.
+[[bin]]
+name = "xdnd_source"
+path = "../../tests/fixtures/xdnd_source.rs"
+
+# Task 38 startup-notification consumer fixture.
+[[bin]]
+name = "sn_consumer"
+path = "tests/fixtures/sn_consumer.rs"
+
+[dependencies]
+tint2-core.workspace = true
+tint2-config.workspace = true
+tint2-x11.workspace = true
+tint2-render.workspace = true
+tint2-ui.workspace = true
+x11rb.workspace = true
+nix.workspace = true
+libc.workspace = true
+shell-words.workspace = true
+percent-encoding.workspace = true
+tempfile.workspace = true
+chrono.workspace = true
+image.workspace = true

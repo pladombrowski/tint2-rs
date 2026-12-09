@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Fixture Two
+Name[pt_BR]=Fixture Dois
+Name[pt]=Fixture Dois PT
+GenericName=Second Test App
+Exec=touch /tmp/two %f
+Icon=fixture-two-icon
+Terminal=false
+StartupNotify=true

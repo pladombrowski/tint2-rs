@@ -1,0 +1,15 @@
+[package]
+name = "tint2-x11"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+
+[dependencies]
+tint2-core.workspace = true
+x11rb.workspace = true
+nix.workspace = true
+libc.workspace = true
+cairo-rs.workspace = true

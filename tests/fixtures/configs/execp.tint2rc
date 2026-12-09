@@ -1,0 +1,41 @@
+rounded = 0
+background_color = #101010 100
+
+panel_items = EEE
+panel_size = 520 40
+panel_position = top center horizontal
+panel_background_id = 1
+
+execp = new
+execp_name = plain
+execp_command = printf 'plain text\n'
+execp_interval = 0
+execp_font = Sans 10
+execp_font_color = #ffffff 100
+execp_padding = 8 0
+execp_background_id = 1
+execp_lclick_command = touch /tmp/tint2-rs-execp-plain.click
+
+execp = new
+execp_name = markup
+execp_command = printf '<b>bold</b> <span foreground="#ff0000">red</span>\n'
+execp_interval = 1
+execp_continuous = 1
+execp_markup = 1
+execp_font = Sans 10
+execp_font_color = #ffffff 100
+execp_padding = 8 0
+execp_background_id = 1
+execp_tooltip = custom tooltip
+
+execp = new
+execp_name = icon
+execp_command = printf '../../tests/fixtures/icons/icon.png\nwith icon\n'
+execp_interval = 0
+execp_has_icon = 1
+execp_icon_w = 20
+execp_icon_h = 20
+execp_font = Sans 10
+execp_font_color = #ffffff 100
+execp_padding = 8 0
+execp_background_id = 1
