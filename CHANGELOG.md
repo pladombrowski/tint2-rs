@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to tint2-rs are documented here. The format loosely follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with project-specific
+compatibility and limitation categories, and the project uses
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+No unreleased changes yet.
+
+## [0.1.0] - 2026-12-08
+
+### Added
+- Initial public release: a Rust rewrite of tint2 17.0.2.
+- 186 tint2 configuration keys and all panel item types.
+- Taskbar, launcher, systray (XEmbed and snixembed), clock, battery, executor,
+  buttons, separators and freespace.
+- Multi-monitor, multi-desktop, struts, autohide, real/fake transparency.
+- Tooltips, thumbnails, XDND, urgency, XSETTINGS and startup notification.
+- `tint2-send` compatibility helper.
+- Xephyr lab, C-vs-Rust visual matrix and soak tooling.
+- Public documentation, plugin-system design, GitHub Actions CI and a
+  tag-triggered release workflow.
+
+### Compatibility
+- Binary names, config format, CLI and panel window name match tint2 17.0.2.
+- Intentional differences are documented in `docs/dev/divergences.md`.
+
+### Known limitations
+- X11 only; Wayland is not supported.
+- `tint2conf` is not ported; the distro GTK editor remains usable.
+- The plugin API is a design proposal, not implemented in 0.1.0.
