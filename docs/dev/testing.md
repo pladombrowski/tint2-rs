@@ -66,6 +66,11 @@ Run them on the reference build (Imlib2 1.12.7 here) with
 `cargo test -p tint2-render --test icons -- --ignored`. The XPM tests accept
 the one-byte rounding difference between 1.12.7 and Ubuntu 24.04.
 
+Three task-layout/pixel goldens in `tint2-ui/tests/task_render.rs` are
+also `#[ignore]` because Pango/fontconfig and Imlib2 versions change the exact
+widths and alpha. Run them on the reference desktop with
+`cargo test -p tint2-ui --test task_render -- --ignored`.
+
 If a test run fails before stopping the lab, run `scripts/stop-lab.sh
 --display 99` manually. The stop script is safe to run twice and returns 0 for
 an already-stopped lab. `--keep-logs` preserves the lab directory for
