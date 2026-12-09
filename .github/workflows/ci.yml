@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  fmt:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.1
+        with:
+          components: rustfmt
+      - run: cargo fmt --all -- --check
+
+  clippy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.1
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Install X11 and rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config \
+            libx11-dev libxcb1-dev libxcb-composite0-dev libxcb-damage0-dev \
+            libxcb-randr0-dev libxcb-xinerama0-dev libxcb-shape0-dev \
+            libxcb-render0-dev libxcb-shm0-dev libxcb-res0-dev \
+            libxcb-util-dev libcairo2-dev libpango1.0-dev librsvg2-dev \
+            libimlib2-dev libxrender-dev libxinerama-dev libxrandr-dev \
+            libxdamage-dev libxcomposite-dev
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.1
+      - uses: Swatinem/rust-cache@v2
+      - name: Install X11 and rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config \
+            libx11-dev libxcb1-dev libxcb-composite0-dev libxcb-damage0-dev \
+            libxcb-randr0-dev libxcb-xinerama0-dev libxcb-shape0-dev \
+            libxcb-render0-dev libxcb-shm0-dev libxcb-res0-dev \
+            libxcb-util-dev libcairo2-dev libpango1.0-dev librsvg2-dev \
+            libimlib2-dev libxrender-dev libxinerama-dev libxrandr-dev \
+            libxdamage-dev libxcomposite-dev
+      - run: cargo test --workspace --all-targets --locked
+      - name: Doctests
+        run: cargo test --workspace --doc --locked
+      - name: Rustdoc
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --locked
+
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check-docs.py
+      - name: Reject private markers in tracked files
+        run: |
+          # Character classes keep this workflow from containing the markers
+          # it rejects while matching the same strings.
+          pattern='/home/pedr[o]|/tmp/opencod[e]|rs-tint[2]'
+          status=0
+          matches=$(git grep -nE "$pattern" -- . \
+            ':!docs/dev/divergences.md') || status=$?
+          if [[ $status -eq 0 ]]; then
+            printf '%s\n' "$matches" >&2
+            echo "Private marker found in tracked files" >&2
+            exit 1
+          elif [[ $status -ne 1 ]]; then
+            exit "$status"
+          fi

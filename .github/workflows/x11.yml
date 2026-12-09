@@ -1,0 +1,57 @@
+name: X11 integration
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 0"
+
+permissions:
+  contents: read
+
+jobs:
+  xephyr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.97.1
+      - uses: Swatinem/rust-cache@v2
+      - name: Install lab dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config \
+            libx11-dev libxcb1-dev libxcb-composite0-dev libxcb-damage0-dev \
+            libxcb-randr0-dev libxcb-xinerama0-dev libxcb-shape0-dev \
+            libxcb-render0-dev libxcb-shm0-dev libxcb-res0-dev \
+            libxcb-util-dev libcairo2-dev libpango1.0-dev librsvg2-dev \
+            libimlib2-dev libxrender-dev libxinerama-dev libxrandr-dev \
+            libxdamage-dev libxcomposite-dev \
+            xvfb xserver-xephyr openbox feh xdotool x11-utils imagemagick \
+            wmctrl picom python3-xlib
+      - name: Run the Xephyr lab suite
+        run: |
+          Xvfb :90 -screen 0 1920x1080x24 >/tmp/xvfb.log 2>&1 &
+          xvfb_pid=$!
+          ready=0
+          for _ in $(seq 1 30); do
+            if DISPLAY=:90 xdpyinfo >/dev/null 2>&1; then
+              ready=1
+              break
+            fi
+            if ! kill -0 "$xvfb_pid" 2>/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          if [[ $ready -ne 1 ]]; then
+            echo "Xvfb :90 failed to start" >&2
+            cat /tmp/xvfb.log >&2 || true
+            exit 1
+          fi
+          export DISPLAY=:90
+          scripts/xephyr-lab.sh --display 99 --geometry 1280x800 --no-composite
+          TINT2_TEST_DISPLAY=:99 cargo test --workspace --locked
+      - name: Stop the lab
+        if: always()
+        run: DISPLAY=:90 scripts/stop-lab.sh --display 99

@@ -1,0 +1,61 @@
+name: Feature request
+description: Propose a feature, configuration key, panel item, plugin, packaging or documentation change.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem before the solution. For plugin work, read
+        [the plugin system design](https://github.com/pladombrowski/tint2-rs/blob/main/docs/dev/plugin-system.md)
+        first; the plugin host and API are design-only in 0.1.0.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what makes it hard or impossible today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you want, including configuration syntax when relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches, existing tint2 behavior or workarounds you have tried.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      description: Select every area the request touches.
+      multiple: true
+      options:
+        - Panel item
+        - Configuration key
+        - Plugin
+        - Packaging
+        - Documentation
+    validations:
+      required: true
+
+  - type: dropdown
+    id: willingness
+    attributes:
+      label: Willingness to implement
+      options:
+        - I can implement it and open a pull request
+        - I can test it on my desktop
+        - I can help with documentation or packaging
+        - I can only describe the use case
+    validations:
+      required: true

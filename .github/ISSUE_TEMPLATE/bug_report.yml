@@ -1,0 +1,120 @@
+name: Bug report
+description: Report a reproducible problem with the tint2-rs panel.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Please provide a minimal, reproducible
+        case and redact anything private.
+
+        Do **not** report security vulnerabilities here. Use the
+        [private security advisory](https://github.com/pladombrowski/tint2-rs/security/advisories/new)
+        instead; see [SECURITY.md](https://github.com/pladombrowski/tint2-rs/blob/main/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: tint2-rs version
+      description: Output of `tint2 --version`.
+      placeholder: tint2 version 17.0.2 (tint2-rs 0.1.0)
+    validations:
+      required: true
+
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      placeholder: Arch Linux rolling, Debian 13, Mabox 25.11
+    validations:
+      required: true
+
+  - type: input
+    id: wm
+    attributes:
+      label: Window manager
+      description: Window manager and version, or "none".
+      placeholder: Openbox 3.6.1
+    validations:
+      required: true
+
+  - type: input
+    id: compositor
+    attributes:
+      label: Compositor
+      description: Compositor and version, or "none".
+      placeholder: picom 12.5, xcompmgr, none
+    validations:
+      required: true
+
+  - type: textarea
+    id: monitors
+    attributes:
+      label: Monitor layout
+      description: Number of monitors, resolutions, scale and `xrandr --listmonitors` output.
+      placeholder: |
+        2 monitors: 1920x1080 at 1x (primary), 1920x1200 at 1x
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration
+      description: The full `tint2rc` or the smallest version that reproduces the problem. Redact usernames, hostnames, tokens, private commands and absolute paths you do not want public.
+      render: ini
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start tint2 with ...
+        2. Move the pointer to ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and debug output
+      description: stderr from a foreground run with the relevant `DEBUG_*` switches. Attach long logs as a file.
+      render: shell
+      placeholder: |
+        DEBUG_GEOMETRY=1 DEBUG_ICONS=1 tint2 -c ./tint2rc 2> tint2-debug.log
+    validations:
+      required: false
+
+  - type: textarea
+    id: test-output
+    attributes:
+      label: tint2 --test output
+      description: Paste the output of `tint2 --test` (or `tint2 --test-verbose` if a check fails).
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed secrets, credentials, tokens and private data from the configuration and logs.
+          required: true

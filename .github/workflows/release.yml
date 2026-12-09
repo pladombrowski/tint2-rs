@@ -1,0 +1,111 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.97.1
+      - name: Verify tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag $GITHUB_REF_NAME does not match vX.Y.Z" >&2
+            exit 1
+          fi
+          version=${GITHUB_REF_NAME#v}
+
+          workspace_version=$(cargo metadata --no-deps --format-version 1 --locked \
+            | jq -r '.packages | map(.version) | unique | if length == 1 then .[0] else empty end')
+          if [[ -z "$workspace_version" || "$version" != "$workspace_version" ]]; then
+            echo "Tag version $version does not match workspace version ${workspace_version:-<missing>}" >&2
+            exit 1
+          fi
+
+          tag_object_type=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${GITHUB_REF_NAME}" \
+            --jq '.object.type')
+          if [[ "$tag_object_type" != "tag" ]]; then
+            echo "Release tags must be annotated (GitHub object type: ${tag_object_type:-missing})" >&2
+            exit 1
+          fi
+
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "$GITHUB_SHA is not an ancestor of origin/main" >&2
+            exit 1
+          fi
+
+          ci_success=$(gh run list \
+            --workflow ci.yml \
+            --branch main \
+            --commit "$GITHUB_SHA" \
+            --json conclusion \
+            --jq 'any(.[]; .conclusion == "success")')
+          if [[ "$ci_success" != "true" ]]; then
+            echo "No successful CI run for $GITHUB_SHA on main" >&2
+            gh run list --workflow ci.yml --branch main --commit "$GITHUB_SHA" \
+              --json databaseId,conclusion,headSha || true
+            exit 1
+          fi
+      - uses: Swatinem/rust-cache@v2
+      - name: Install X11 and rendering libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential pkg-config \
+            libx11-dev libxcb1-dev libxcb-composite0-dev libxcb-damage0-dev \
+            libxcb-randr0-dev libxcb-xinerama0-dev libxcb-shape0-dev \
+            libxcb-render0-dev libxcb-shm0-dev libxcb-res0-dev \
+            libxcb-util-dev libcairo2-dev libpango1.0-dev librsvg2-dev \
+            libimlib2-dev libxrender-dev libxinerama-dev libxrandr-dev \
+            libxdamage-dev libxcomposite-dev
+      - name: Build release
+        run: cargo build --workspace --release --locked
+      - name: Verify release binaries
+        run: |
+          set -euo pipefail
+          version=${GITHUB_REF_NAME#v}
+          test -x ./target/release/tint2
+          test -x ./target/release/tint2-send
+          version_output=$(./target/release/tint2 --version)
+          printf '%s\n' "$version_output"
+          grep -Fq "(tint2-rs ${version})" <<<"$version_output"
+          test_output=$(./target/release/tint2 --test)
+          printf '%s\n' "$test_output"
+          grep -Fq "tint2: all 34 tests succeeded." <<<"$test_output"
+      - name: Package artifacts
+        run: |
+          set -euo pipefail
+          version=${GITHUB_REF_NAME#v}
+          name="tint2-rs-v${version}-x86_64-linux"
+          mkdir -p "dist/$name"
+          cp target/release/tint2 target/release/tint2-send "dist/$name/"
+          cp README.md INSTALL.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md \
+            SUPPORT.md LICENSE NOTICE.md CHANGELOG.md "dist/$name/"
+          cp -r docs "dist/$name/docs"
+          mkdir -p "dist/$name/assets"
+          cp -r assets/branding "dist/$name/assets/branding"
+          tar -C dist -czf "dist/$name.tar.gz" "$name"
+          (cd dist && sha256sum "$name.tar.gz" > SHA256SUMS)
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          generate_release_notes: true
+          fail_on_unmatched_files: true
