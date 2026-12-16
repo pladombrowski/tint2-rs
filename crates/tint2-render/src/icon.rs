@@ -656,11 +656,14 @@ impl IconImage {
         let denied_image = Arc::new(AtomicBool::new(false));
         let options = resvg::usvg::Options {
             max_depth: MAX_SVG_DEPTH,
-            image_href_resolver: svg_image_href_resolver(Arc::clone(&denied_image)),
+            ..Default::default()
+        };
+        let resolvers = resvg::usvg::Resolvers {
+            image_href: svg_image_href_resolver(Arc::clone(&denied_image)),
             ..Default::default()
         };
 
-        let tree = resvg::usvg::Tree::from_data(data, &options).ok()?;
+        let tree = resvg::usvg::Tree::from_data(data, &options, &resolvers).ok()?;
         if denied_image.load(Ordering::Relaxed) {
             return None;
         }
@@ -1171,15 +1174,17 @@ fn svg_rect_within_device_limit(x: f32, y: f32, width: f32, height: f32, sx: f64
 /// rendering a partial one.
 fn svg_image_href_resolver(denied: Arc<AtomicBool>) -> resvg::usvg::ImageHrefResolver<'static> {
     let denied_for_string = Arc::clone(&denied);
-    let resolve_string: resvg::usvg::ImageHrefStringResolverFn<'static> = Box::new(move |_, _| {
-        denied_for_string.store(true, Ordering::Relaxed);
-        None
-    });
+    let resolve_string: resvg::usvg::ImageHrefStringResolverFn<'static> =
+        Box::new(move |_, _, _| {
+            denied_for_string.store(true, Ordering::Relaxed);
+            None
+        });
     let denied_for_data = Arc::clone(&denied);
-    let resolve_data: resvg::usvg::ImageHrefDataResolverFn<'static> = Box::new(move |_, _, _| {
-        denied_for_data.store(true, Ordering::Relaxed);
-        None
-    });
+    let resolve_data: resvg::usvg::ImageHrefDataResolverFn<'static> =
+        Box::new(move |_, _, _, _| {
+            denied_for_data.store(true, Ordering::Relaxed);
+            None
+        });
     resvg::usvg::ImageHrefResolver {
         resolve_string,
         resolve_data,
