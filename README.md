@@ -84,6 +84,10 @@ sudo pacman -S --needed base-devel git rust libxcb xcb-util cairo pango \
 The `rust` package provides `cargo`. Use `rustup` if the distro Rust is older
 than 1.97.1.
 
+An Arch package recipe is in [`packaging/aur/`](packaging/aur/README.md); it
+is not yet published in the AUR. See [installation](docs/user/install.md) for
+the package build, `tint2conf` caveat and rollback commands.
+
 ### Debian / Ubuntu
 
 ```bash

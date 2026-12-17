@@ -78,6 +78,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: python3 scripts/check-docs.py
+      - name: Check AUR packaging
+        run: scripts/check-aur.sh
       - name: Reject private markers in tracked files
         run: |
           # Character classes keep this workflow from containing the markers

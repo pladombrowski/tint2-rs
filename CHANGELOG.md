@@ -7,7 +7,12 @@ compatibility and limitation categories, and the project uses
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+- Arch/AUR package recipe under `packaging/aur/` with `provides=('tint2')`,
+  `conflicts=('tint2')`, package rollback instructions and the `tint2conf`
+  caveat.
+- `scripts/check-aur.sh` packaging validation in CI and
+  `scripts/mabox-vm-matrix.sh` evidence collector for the Mabox matrix.
 
 ## [0.1.0] - 2026-12-08
 

@@ -116,7 +116,46 @@ installed `tint2 --version` and `tint2 --test`, prints both installed paths
 with their `sha256sum`s, and warns when `command -v tint2` resolves to a
 different binary.
 
+### Arch Linux / Mabox package recipe
+
+The repository contains an Arch/AUR-ready recipe under `packaging/aur/`. It
+builds the tagged release archive (`v$pkgver`) rather than the local working
+tree and installs `/usr/bin/tint2`, `/usr/bin/tint2-send`,
+`/etc/xdg/tint2/tint2rc`, the bundled themes, the default icon, the license
+and the documentation as a real package. From a checkout:
+
+```bash
+cd packaging/aur
+makepkg -si
+```
+
+The package declares `provides=('tint2')` and conflicts with `tint2`,
+`tint2-git` and `tint2-svn`. It does not set `replaces`, so the package swap
+is explicit. The recipe being in the repository does not mean it is already
+published in the AUR or accepted by Mabox Linux.
+
+The Arch `tint2` package also owns `/usr/bin/tint2conf`, the GTK theme editor.
+Because the packages conflict, installing `tint2-rs` removes `tint2conf`; the
+package's post-install message says so. Keep the distro package cached or use
+`tint2conf` before switching if you need the editor.
+
+Package rollback stops the Rust panel, restores the C panel and `tint2conf`
+without touching configuration files, and restarts the panel:
+
+```bash
+pkill -TERM -x tint2
+sudo pacman -R tint2-rs
+sudo pacman -S tint2
+mb-tint2-session &
+```
+
+Logging out and back in restarts the session panel if `mb-tint2-session` is
+not available or you prefer a clean session.
+
 ## Verify the install
+
+These checks cover the user installer (`scripts/install-tint2-rs.sh`, which
+installs to `~/.local/bin`, or `/usr/local/bin` with `--system`):
 
 ```bash
 command -v tint2
@@ -124,9 +163,11 @@ tint2 --version
 tint2 --test
 ```
 
-`command -v tint2` must print the selected install path (`~/.local/bin/tint2`
-for the user install, `/usr/local/bin/tint2` for `--system`). The other
-commands print:
+For the user installer, `command -v tint2` must print the selected install
+path (`~/.local/bin/tint2` for the default install, `/usr/local/bin/tint2` for
+`--system`). For the Arch package recipe, `command -v tint2` prints
+`/usr/bin/tint2`; the version and test output are the same. The other commands
+print:
 
 ```text
 tint2 version 17.0.2 (tint2-rs 0.1.0)
@@ -136,9 +177,9 @@ tint2: all 34 tests succeeded.
 `--test` runs the embedded checks without opening X11, so it works over SSH
 and in a build script.
 
-PATH order decides which panel starts. Mabox already puts `~/.local/bin`
-ahead of `/usr/bin`. A stock Arch or Debian session may not, so run this in
-the current shell:
+For the user installer, PATH order decides which panel starts. Mabox already
+puts `~/.local/bin` ahead of `/usr/bin`. A stock Arch or Debian session may
+not, so run this in the current shell:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
@@ -147,8 +188,9 @@ hash -r
 
 Add the same `export` to your shell startup file (for example `~/.bashrc` or
 `~/.profile`) to keep it after the next login. If `command -v tint2` still
-prints `/usr/bin/tint2`, the distro package wins and you are running the C
-panel, not tint2-rs.
+prints `/usr/bin/tint2` after a user install, the distro package wins and you
+are running the C panel, not tint2-rs. A package install from the Arch recipe
+owns `/usr/bin/tint2`, so that path is expected there.
 
 ## Start at login
 
@@ -208,8 +250,11 @@ session does not, use the autostart method instead.
 
 ## Replace the distro panel safely
 
-Keep the packaged panel installed. `/usr/bin/tint2` remains the rollback
-binary and the installer never touches it.
+The user installer keeps the packaged panel installed. `/usr/bin/tint2`
+remains the rollback binary and the installer never touches it. The Arch
+package recipe is different: it conflicts with and removes the distro `tint2`
+package. Roll a package install back with the commands in
+[Arch Linux / Mabox package recipe](#arch-linux--mabox-package-recipe).
 
 Test the same configuration on a private Xephyr display before changing the
 live session. Install `xorg-server-xephyr` on Arch or `xserver-xephyr` on
@@ -296,10 +341,12 @@ rustup with the commands above and make sure `~/.cargo/bin` precedes
 the default `imlib2` feature for C-compatible icon scaling; disabling it
 falls back to a different resampler and pixels will not match.
 
-**`tint2: command not found` or the wrong version appears.** The install
-succeeded but `PATH` still resolves the distro package. Run
-`command -v tint2`, then fix `PATH` as described under
-[Verify the install](#verify-the-install).
+**`tint2: command not found` or the wrong version appears after a user
+install.** The install succeeded but `PATH` still resolves the distro package.
+Run `command -v tint2`, then fix `PATH` as described under
+[Verify the install](#verify-the-install). An Arch package install owns
+`/usr/bin/tint2`; if it is missing there, check that the package is installed
+instead of changing `PATH`.
 
 **The installer refuses a path.** It never writes `/usr/bin`, `/bin` or
 package-owned files. Use the default `~/.local/bin` install or `--system` for

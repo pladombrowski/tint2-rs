@@ -85,6 +85,14 @@ conflicts=('tint2')
 # replaces=('tint2')
 ```
 
+The maintained recipe lives in `packaging/aur/`. It sets
+`provides=('tint2')`, conflicts with `tint2`, `tint2-git` and `tint2-svn`,
+leaves `replaces` unset, and prints the `tint2conf` removal and rollback in
+its install message. `scripts/check-aur.sh` validates the recipe and
+`packaging/aur/README.md` describes publication and release updates. The
+clean-VM matrix must pass before the package is published or proposed to the
+Mabox maintainers; this page remains a non-adoption status page until then.
+
 Rules:
 
 - **`provides=("tint2")`** tells the package manager that a tint2-compatible
