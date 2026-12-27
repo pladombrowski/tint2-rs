@@ -952,6 +952,25 @@ mod x11_tests {
         )
     }
 
+    /// Waits for the window manager to apply a configure request. Openbox
+    /// redirects ConfigureWindow even for unmapped panel windows and applies
+    /// it from its own event loop; `Connection::sync()` only waits for the X
+    /// server, not for the WM.
+    fn wait_for_geometry(
+        x11: &X11,
+        window: Window,
+        expected: (i16, i16, u16, u16),
+    ) -> (i16, i16, u16, u16) {
+        let deadline = Instant::now() + Duration::from_secs(2);
+        loop {
+            let current = geometry(x11, window);
+            if current == expected || Instant::now() >= deadline {
+                return current;
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+
     fn map_state(x11: &X11, window: Window) -> MapState {
         x11.conn
             .get_window_attributes(window)
@@ -1335,10 +1354,8 @@ mod x11_tests {
         update_struts(&x11, panel.window, &p, StrutPolicy::FollowSize, true)
             .expect("hidden struts");
         x11.sync().expect("sync");
-        assert_eq!(
-            geometry(&x11, panel.window),
-            (p.x as i16, (p.y + 40 - 5) as i16, 300, 5)
-        );
+        let hidden = (p.x as i16, (p.y + 40 - 5) as i16, 300, 5);
+        assert_eq!(wait_for_geometry(&x11, panel.window, hidden), hidden);
         assert_eq!(
             x11.get_property_u32(
                 panel.window,
@@ -1388,10 +1405,8 @@ mod x11_tests {
         update_struts(&x11, panel.window, &p, StrutPolicy::FollowSize, true)
             .expect("hidden struts");
         x11.sync().expect("sync");
-        assert_eq!(
-            geometry(&x11, panel.window),
-            ((p.x + 40 - 5) as i16, p.y as i16, 5, 400)
-        );
+        let hidden = ((p.x + 40 - 5) as i16, p.y as i16, 5, 400);
+        assert_eq!(wait_for_geometry(&x11, panel.window, hidden), hidden);
         let expected_right = (5 + i32::from(x11.screen_width) - monitor.x - monitor.width) as u32;
         let struts = x11
             .get_property_u32(

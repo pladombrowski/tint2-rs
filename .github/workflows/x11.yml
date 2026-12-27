@@ -51,7 +51,7 @@ jobs:
           fi
           export DISPLAY=:90
           scripts/xephyr-lab.sh --display 99 --geometry 1280x800 --no-composite
-          TINT2_TEST_DISPLAY=:99 cargo test --workspace --locked
+          TINT2_TEST_DISPLAY=:99 cargo test --workspace --locked -- --test-threads=1
       - name: Stop the lab
         if: always()
         run: DISPLAY=:90 scripts/stop-lab.sh --display 99

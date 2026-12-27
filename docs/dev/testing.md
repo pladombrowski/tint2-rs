@@ -97,6 +97,11 @@ broken lab is not evidence of coverage.
   display you chose) and confirm it succeeds before starting the suite. Do not
   rely on a test failure to catch `TINT2_TEST_DISPLAY` pointing at the wrong
   display.
+- **Window-manager asynchrony.** Openbox still redirects `ConfigureWindow` for
+  unmapped panel windows and applies it from its own event loop.
+  `Connection::sync()` only waits for the X server, not for the WM, so X11
+  tests that change geometry must poll with a deadline (`wait_for_geometry` in
+  `tint2-x11`) instead of asserting immediately.
 
 The lab scripts follow the same rule. `xephyr-lab.sh` refuses to reuse an
 existing pidfile, `stop-lab.sh` verifies process identity before signalling,
@@ -147,7 +152,9 @@ TINT2_TEST_DISPLAY=:99 cargo test --workspace --locked -- --test-threads=1
 
 The default parallel run is still valid for the unit and most integration
 tests. If a failure only appears in parallel, check for a missing lock before
-changing the test.
+changing the test. The scheduled X11 integration workflow runs the workspace
+suite with `-- --test-threads=1` so tests from different modules do not share
+the lab desktop concurrently.
 
 ## Fixtures
 

@@ -14,6 +14,11 @@ compatibility and limitation categories, and the project uses
 - `scripts/check-aur.sh` packaging validation in CI and
   `scripts/mabox-vm-matrix.sh` evidence collector for the Mabox matrix.
 
+### Fixed
+- Stabilized the X11 snapshot geometry tests against asynchronous Openbox
+  configure processing; the scheduled X11 lab workflow now runs the suite with
+  `--test-threads=1`.
+
 ## [0.1.0] - 2026-12-08
 
 ### Added
